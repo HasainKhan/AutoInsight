@@ -1,0 +1,180 @@
+{
+  "paths": {
+    "raw_dir": "data/raw",
+    "interim_dir": "data/interim",
+    "processed_dir": "data/processed",
+    "powerbi_dir": "data/powerbi",
+    "models_dir": "models",
+    "results_dir": "results",
+    "figures_dir": "results/figures"
+  },
+  "datasets": {
+    "cardekho": {
+      "enabled": true,
+      "dir": "cardekho",
+      "file": "Car details v3.csv",
+      "price_unit": "auto",
+      "description": "CarDekho used-car listings (Kaggle: nehalbirla/vehicle-dataset-from-cardekho), file 'Car details v3.csv'."
+    },
+    "cars24": {
+      "enabled": true,
+      "dir": "cars24",
+      "file": "cars_24_combined.csv",
+      "price_unit": "auto",
+      "description": "Cars24 listings scraped from cars24.com (file cars_24_combined.csv with the author's Selenium scraper)."
+    }
+  },
+  "reference_year": 2026,
+  "validity_rules": {
+    "min_year": 1995,
+    "min_price_inr": 20000,
+    "max_price_inr": 100000000,
+    "min_km": 0,
+    "max_km": 1000000
+  },
+  "premium_brands": [
+    "Mercedes-Benz",
+    "Bmw",
+    "Audi",
+    "Jaguar",
+    "Land Rover",
+    "Volvo",
+    "Porsche",
+    "Lexus",
+    "Mini",
+    "Bentley",
+    "Maserati",
+    "Ferrari",
+    "Lamborghini",
+    "Rolls-Royce",
+    "Jeep",
+    "Isuzu"
+  ],
+  "price_segments_inr": {
+    "edges": [
+      0,
+      300000,
+      600000,
+      1000000,
+      2000000,
+      1000000000
+    ],
+    "labels": [
+      "Budget (<3L)",
+      "Economy (3-6L)",
+      "Mid (6-10L)",
+      "Upper-mid (10-20L)",
+      "Premium (>20L)"
+    ]
+  },
+  "input_ranges": {
+    "year": [
+      1995,
+      2026
+    ],
+    "km_driven": [
+      0,
+      1000000
+    ],
+    "owner": [
+      0,
+      4
+    ],
+    "engine_cc": [
+      600,
+      7000
+    ],
+    "max_power_bhp": [
+      30,
+      800
+    ],
+    "mileage_kmpl": [
+      3,
+      50
+    ],
+    "seats": [
+      2,
+      10
+    ]
+  },
+  "model": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "search_iterations": 10,
+    "n_jobs": 1,
+    "min_category_frequency": 10,
+    "log_target": true,
+    "min_feature_non_null_fraction": 0.3,
+    "search_space_overrides": {
+      "Decision Tree": {
+        "max_depth": [
+          8,
+          10,
+          12,
+          16,
+          null
+        ],
+        "min_samples_leaf": [
+          2,
+          5,
+          10,
+          20
+        ],
+        "min_samples_split": [
+          2,
+          10,
+          20
+        ]
+      },
+      "Random Forest": {
+        "n_estimators": [
+          100,
+          200,
+          300
+        ],
+        "max_depth": [
+          14,
+          20,
+          null
+        ],
+        "min_samples_leaf": [
+          1,
+          2,
+          4
+        ],
+        "max_features": [
+          "sqrt",
+          0.3,
+          0.5
+        ]
+      },
+      "XGBoost": {
+        "n_estimators": [
+          200,
+          400
+        ],
+        "max_depth": [
+          4,
+          6
+        ],
+        "learning_rate": [
+          0.05,
+          0.1
+        ],
+        "subsample": [
+          0.8,
+          1.0
+        ],
+        "colsample_bytree": [
+          0.7,
+          1.0
+        ]
+      }
+    }
+  },
+  "explain": {
+    "background_rows": 200,
+    "shap_sample_rows": 500
+  }
+}

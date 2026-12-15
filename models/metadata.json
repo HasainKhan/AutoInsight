@@ -1,0 +1,484 @@
+{
+  "created_utc": "2026-12-15T03:37:02.081548+00:00",
+  "best_model": "Random Forest",
+  "selection_rule": "lowest mean cross-validated RMSE on the training split; test split used only for final reporting",
+  "numeric_features": [
+    "vehicle_age",
+    "km_driven",
+    "km_per_year",
+    "owner",
+    "mileage_kmpl",
+    "engine_cc",
+    "max_power_bhp",
+    "seats",
+    "is_premium_brand"
+  ],
+  "categorical_features": [
+    "brand",
+    "car_model",
+    "fuel_type",
+    "transmission",
+    "body_type",
+    "seller_type",
+    "location",
+    "source"
+  ],
+  "reference_year": 2026,
+  "premium_brands": [
+    "Mercedes-Benz",
+    "Bmw",
+    "Audi",
+    "Jaguar",
+    "Land Rover",
+    "Volvo",
+    "Porsche",
+    "Lexus",
+    "Mini",
+    "Bentley",
+    "Maserati",
+    "Ferrari",
+    "Lamborghini",
+    "Rolls-Royce",
+    "Jeep",
+    "Isuzu"
+  ],
+  "log_target": true,
+  "random_state": 42,
+  "test_size": 0.2,
+  "n_train": 11946,
+  "n_test": 2987,
+  "train_ranges": {
+    "vehicle_age": [
+      3.0,
+      31.0
+    ],
+    "km_driven": [
+      0.0,
+      971212.0
+    ],
+    "km_per_year": [
+      0.0,
+      107912.44444444444
+    ],
+    "owner": [
+      0.0,
+      4.0
+    ],
+    "mileage_kmpl": [
+      0.0,
+      33.44
+    ],
+    "engine_cc": [
+      624.0,
+      3604.0
+    ],
+    "max_power_bhp": [
+      0.0,
+      282.0
+    ],
+    "seats": [
+      2.0,
+      14.0
+    ],
+    "is_premium_brand": [
+      0.0,
+      1.0
+    ]
+  },
+  "catalog": {
+    "brands": [
+      "Ambassador",
+      "Ashok Leyland",
+      "Audi",
+      "Bmw",
+      "Chevrolet",
+      "Daewoo",
+      "Datsun",
+      "Fiat",
+      "Force",
+      "Ford",
+      "Honda",
+      "Hyundai",
+      "Isuzu",
+      "Jaguar",
+      "Jeep",
+      "Kia",
+      "Land Rover",
+      "Lexus",
+      "Mahindra",
+      "Maruti",
+      "Mercedes-Benz",
+      "Mg",
+      "Mitsubishi",
+      "Nissan",
+      "Opel",
+      "Peugeot",
+      "Renault",
+      "Skoda",
+      "Tata",
+      "Toyota",
+      "Volkswagen",
+      "Volvo"
+    ],
+    "models_by_brand": {
+      "Ambassador": [
+        "Classic",
+        "Grand 1500",
+        "Grand 2000"
+      ],
+      "Ashok Leyland": [
+        "Stile"
+      ],
+      "Audi": [
+        "A3",
+        "A4",
+        "A6",
+        "Q3",
+        "Q5",
+        "Q7"
+      ],
+      "Bmw": [
+        "3 Series",
+        "5 Series",
+        "6 Series",
+        "7 Series",
+        "X1",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7"
+      ],
+      "Chevrolet": [
+        "Aveo",
+        "Beat",
+        "Captiva",
+        "Cruze",
+        "Enjoy",
+        "Optra",
+        "Sail",
+        "Spark",
+        "Tavera",
+        "Trailblazer"
+      ],
+      "Daewoo": [
+        "Matiz"
+      ],
+      "Datsun": [
+        "Go",
+        "Redi",
+        "Redigo"
+      ],
+      "Fiat": [
+        "Avventura",
+        "Grande",
+        "Linea",
+        "Palio",
+        "Punto"
+      ],
+      "Force": [
+        "Gurkha",
+        "One"
+      ],
+      "Ford": [
+        "Aspire",
+        "Classic",
+        "Ecosport",
+        "Endeavour",
+        "Fiesta",
+        "Figo",
+        "Freestyle",
+        "Fusion",
+        "Ikon",
+        "New Figo"
+      ],
+      "Honda": [
+        "Accord",
+        "Amaze",
+        "Br-V",
+        "Brio",
+        "Brv",
+        "City",
+        "Civic",
+        "Cr-V",
+        "Crv",
+        "Jazz",
+        "Mobilio",
+        "Wr-V"
+      ],
+      "Hyundai": [
+        "Accent",
+        "Alcazar",
+        "Aura",
+        "Creta",
+        "Elantra",
+        "Elite I20",
+        "Eon",
+        "Eon 1.0",
+        "Getz",
+        "Grand I10",
+        "I10",
+        "I20",
+        "New Elantra",
+        "New I20",
+        "New Santro",
+        "Santa",
+        "Santro",
+        "Sonata",
+        "Tucson",
+        "Venue",
+        "Verna",
+        "Xcent"
+      ],
+      "Isuzu": [
+        "D-Max",
+        "Mu 7",
+        "Mux 2Wd"
+      ],
+      "Jaguar": [
+        "Xe 2016-2019",
+        "Xf",
+        "Xf 2.0",
+        "Xf 2.2",
+        "Xf 3.0"
+      ],
+      "Jeep": [
+        "Compass",
+        "Grand Cherokee",
+        "Wrangler"
+      ],
+      "Kia": [
+        "Carens",
+        "Seltos",
+        "Sonet"
+      ],
+      "Land Rover": [
+        "Discovery",
+        "Freelander",
+        "Range"
+      ],
+      "Lexus": [
+        "Es 300H"
+      ],
+      "Mahindra": [
+        "Bolero",
+        "Ingenio",
+        "Jeep",
+        "Kuv 100",
+        "Kuv100",
+        "Logan",
+        "Marazzo",
+        "Marshal",
+        "Nuvosport",
+        "Quanto",
+        "Renault",
+        "Scorpio",
+        "Ssangyong",
+        "Supro",
+        "Thar",
+        "Tuv 300",
+        "Tuv300",
+        "Verito",
+        "Xuv 3Oo",
+        "Xuv300",
+        "Xuv500",
+        "Xuv700",
+        "Xylo"
+      ],
+      "Maruti": [
+        "800",
+        "A Star",
+        "A-Star",
+        "Alto",
+        "Alto K10",
+        "Baleno",
+        "Brezza",
+        "Celerio",
+        "Ciaz",
+        "Dzire",
+        "Eeco",
+        "Ertiga",
+        "Esteem",
+        "Estilo",
+        "Gypsy",
+        "Ignis",
+        "New Wagon-R",
+        "Omni",
+        "Ritz",
+        "S Cross",
+        "S Presso",
+        "S-Cross",
+        "S-Presso",
+        "Swift",
+        "Swift Dzire",
+        "Sx4",
+        "Vitara Brezza",
+        "Wagon R",
+        "Xl6",
+        "Zen"
+      ],
+      "Mercedes-Benz": [
+        "B Class",
+        "Cla 200",
+        "E-Class",
+        "Gl-Class",
+        "Gla",
+        "Glc 220D",
+        "M-Class",
+        "New C-Class",
+        "S-Class"
+      ],
+      "Mg": [
+        "Hector"
+      ],
+      "Mitsubishi": [
+        "Lancer",
+        "Pajero"
+      ],
+      "Nissan": [
+        "Kicks",
+        "Magnite",
+        "Micra",
+        "Sunny",
+        "Teana",
+        "Terrano"
+      ],
+      "Opel": [
+        "Astra"
+      ],
+      "Peugeot": [
+        "309"
+      ],
+      "Renault": [
+        "Captur",
+        "Duster",
+        "Fluence",
+        "Kiger",
+        "Koleos",
+        "Kwid",
+        "Lodgy",
+        "Pulse",
+        "Scala",
+        "Triber"
+      ],
+      "Skoda": [
+        "Fabia",
+        "Kodiaq",
+        "Kushaq",
+        "Laura",
+        "Octavia",
+        "Rapid",
+        "Slavia",
+        "Superb",
+        "Yeti"
+      ],
+      "Tata": [
+        "Altroz",
+        "Aria",
+        "Bolt",
+        "Estate",
+        "Harrier",
+        "Hexa",
+        "Indica",
+        "Indigo",
+        "Manza",
+        "Nano",
+        "New Safari",
+        "Nexon",
+        "Punch",
+        "Safari",
+        "Spacio",
+        "Sumo",
+        "Tiago",
+        "Tigor",
+        "Venture",
+        "Winger",
+        "Xenon",
+        "Zest"
+      ],
+      "Toyota": [
+        "Camry",
+        "Corolla",
+        "Etios",
+        "Fortuner",
+        "Glanza",
+        "Innova",
+        "Innova Crysta",
+        "Land",
+        "Platinum",
+        "Premio",
+        "Qualis",
+        "Urban",
+        "Yaris"
+      ],
+      "Volkswagen": [
+        "Ameo",
+        "Crosspolo",
+        "Gti 1.8",
+        "Jetta",
+        "Multivan",
+        "Passat",
+        "Polo",
+        "T-Roc",
+        "Taigun",
+        "Tiguan",
+        "Vento"
+      ],
+      "Volvo": [
+        "S60",
+        "S90",
+        "V40",
+        "Xc40",
+        "Xc60",
+        "Xc90"
+      ]
+    },
+    "fuel_type": [
+      "CNG",
+      "Diesel",
+      "LPG",
+      "Petrol"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual"
+    ],
+    "seller_type": [
+      "Dealer",
+      "Individual",
+      "Trustmark Dealer"
+    ],
+    "location": [
+      "22-Bh",
+      "Andhra Pradesh",
+      "Bihar",
+      "Chandigarh",
+      "Delhi",
+      "Gujarat",
+      "Haryana",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Rajasthan",
+      "Tamil Nadu",
+      "Telangana",
+      "Uttar Pradesh",
+      "West Bengal"
+    ],
+    "source": [
+      "cardekho",
+      "cars24"
+    ]
+  },
+  "skipped_models": {
+    "XGBoost": "xgboost is not installed in this environment (pip install xgboost)"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  }
+}

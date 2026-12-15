@@ -1,0 +1,160 @@
+[
+  {
+    "table": "fact_listings",
+    "rows": 14933,
+    "columns": [
+      "listing_id",
+      "brand_id",
+      "fuel_id",
+      "source_id",
+      "location_id",
+      "year",
+      "brand",
+      "model",
+      "fuel_type",
+      "transmission",
+      "body_type",
+      "owner",
+      "seller_type",
+      "location",
+      "source",
+      "price_inr",
+      "km_driven",
+      "vehicle_age",
+      "km_per_year",
+      "mileage_kmpl",
+      "engine_cc",
+      "max_power_bhp",
+      "seats",
+      "price_segment",
+      "age_bucket",
+      "km_bucket",
+      "is_price_outlier",
+      "is_km_outlier",
+      "is_premium_brand"
+    ],
+    "csv": "fact_listings.csv"
+  },
+  {
+    "table": "dim_brand",
+    "rows": 32,
+    "columns": [
+      "brand_id",
+      "brand",
+      "is_premium_brand"
+    ],
+    "csv": "dim_brand.csv"
+  },
+  {
+    "table": "dim_fuel",
+    "rows": 4,
+    "columns": [
+      "fuel_id",
+      "fuel_type"
+    ],
+    "csv": "dim_fuel.csv"
+  },
+  {
+    "table": "dim_source",
+    "rows": 2,
+    "columns": [
+      "source_id",
+      "source"
+    ],
+    "csv": "dim_source.csv"
+  },
+  {
+    "table": "dim_year",
+    "rows": 29,
+    "columns": [
+      "year",
+      "decade"
+    ],
+    "csv": "dim_year.csv"
+  },
+  {
+    "table": "dim_location",
+    "rows": 17,
+    "columns": [
+      "location_id",
+      "location"
+    ],
+    "csv": "dim_location.csv"
+  },
+  {
+    "table": "model_metrics",
+    "rows": 3,
+    "columns": [
+      "model",
+      "cv_rmse_mean",
+      "cv_rmse_std",
+      "cv_mae_mean",
+      "cv_r2_mean",
+      "test_mae",
+      "test_rmse",
+      "test_r2",
+      "test_mape_pct",
+      "test_median_ape_pct",
+      "best_params"
+    ],
+    "csv": "model_metrics.csv"
+  },
+  {
+    "table": "predictions_test",
+    "rows": 2987,
+    "columns": [
+      "listing_id",
+      "brand",
+      "fuel_type",
+      "vehicle_age",
+      "actual_price",
+      "predicted_price",
+      "residual",
+      "abs_pct_error"
+    ],
+    "csv": "predictions_test.csv"
+  },
+  {
+    "table": "feature_importance",
+    "rows": 17,
+    "columns": [
+      "feature",
+      "importance",
+      "importance_std",
+      "method"
+    ],
+    "csv": "feature_importance.csv"
+  },
+  {
+    "table": "depreciation_by_age",
+    "rows": 27,
+    "columns": [
+      "vehicle_age",
+      "listings",
+      "median_price",
+      "avg_price"
+    ],
+    "csv": "depreciation_by_age.csv"
+  },
+  {
+    "table": "brand_retention",
+    "rows": 12,
+    "columns": [
+      "brand",
+      "median_price_3_5yr",
+      "median_price_9_11yr",
+      "retention_pct"
+    ],
+    "csv": "brand_retention.csv"
+  },
+  {
+    "table": "price_segments",
+    "rows": 5,
+    "columns": [
+      "price_segment",
+      "listings",
+      "share_pct"
+    ],
+    "csv": "price_segments.csv"
+  }
+]

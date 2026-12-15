@@ -1,0 +1,49 @@
+{
+  "overview": {
+    "total_listings": 14933,
+    "avg_price_inr": 548292.8962030403,
+    "median_price_inr": 493000.0,
+    "n_brands": 32,
+    "n_models": 247,
+    "year_range": [
+      1995,
+      2023
+    ],
+    "sources": {
+      "cars24": 8014,
+      "cardekho": 6919
+    }
+  },
+  "price_describe": {
+    "count": 14933.0,
+    "mean": 548292.8962030403,
+    "std": 404673.5317829672,
+    "min": 29999.0,
+    "25%": 322000.0,
+    "50%": 493000.0,
+    "75%": 674000.0,
+    "max": 10000000.0
+  },
+  "correlation_with_price": {
+    "vehicle_age": -0.431,
+    "km_driven": -0.21,
+    "km_per_year": -0.003,
+    "mileage_kmpl": -0.109,
+    "engine_cc": 0.443,
+    "max_power_bhp": 0.692,
+    "seats": 0.158,
+    "owner": -0.23
+  },
+  "figures": [
+    "/home/claude/AutoInsight-AI/results/figures/eda_price_distribution.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_km_distribution.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_brand_listings_and_prices.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_fuel_transmission.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_depreciation_age.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_km_vs_price.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_price_boxplot_by_age.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_correlation.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_missing_values.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_source_comparison.png"
+  ]
+}
