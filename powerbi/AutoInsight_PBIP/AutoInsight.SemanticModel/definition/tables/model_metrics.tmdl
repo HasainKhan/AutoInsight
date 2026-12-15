@@ -1,0 +1,69 @@
+table model_metrics
+	lineageTag: 4667ccf3-8a3d-5b6d-a410-7e6940737b02
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+		lineageTag: ab772930-863d-5f14-93e0-a2a88e967ca2
+
+	column cv_rmse_mean
+		dataType: double
+		sourceColumn: cv_rmse_mean
+		lineageTag: 5cec2c3c-cc9d-584c-ad15-b65d8d48b76b
+
+	column cv_rmse_std
+		dataType: double
+		sourceColumn: cv_rmse_std
+		lineageTag: a6339655-ca08-552b-9441-5af3c2af001f
+
+	column cv_mae_mean
+		dataType: double
+		sourceColumn: cv_mae_mean
+		lineageTag: c597b169-f517-573e-8a64-b5c5e63f0f35
+
+	column cv_r2_mean
+		dataType: double
+		sourceColumn: cv_r2_mean
+		lineageTag: ec4e3cdd-e154-5e71-922b-a673f34757cc
+
+	column test_mae
+		dataType: double
+		sourceColumn: test_mae
+		lineageTag: b9e71831-13c6-53ed-aba6-35896ef1e45a
+
+	column test_rmse
+		dataType: double
+		sourceColumn: test_rmse
+		lineageTag: d5e82114-e09f-50e5-8509-aa2970580ed9
+
+	column test_r2
+		dataType: double
+		sourceColumn: test_r2
+		lineageTag: fc687fd7-c3dc-5ec7-837e-35fb4fdf0ea8
+
+	column test_mape_pct
+		dataType: double
+		sourceColumn: test_mape_pct
+		lineageTag: e6181069-4353-576d-be1f-7e8ed7109726
+
+	column test_median_ape_pct
+		dataType: double
+		sourceColumn: test_median_ape_pct
+		lineageTag: 61f4befe-b320-531b-9bc7-cde3051718a6
+
+	column best_params
+		dataType: string
+		summarizeBy: none
+		sourceColumn: best_params
+		lineageTag: 1de9d3a9-d532-5180-809f-21c92a018c43
+
+	partition model_metrics = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="model_metrics", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"model", type text}, {"cv_rmse_mean", type number}, {"cv_rmse_std", type number}, {"cv_mae_mean", type number}, {"cv_r2_mean", type number}, {"test_mae", type number}, {"test_rmse", type number}, {"test_r2", type number}, {"test_mape_pct", type number}, {"test_median_ape_pct", type number}, {"best_params", type text}})
+				in
+					Typed

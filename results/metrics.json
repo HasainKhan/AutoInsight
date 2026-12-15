@@ -1,0 +1,56 @@
+{
+  "comparison": [
+    {
+      "model": "Random Forest",
+      "cv_rmse_mean": 137659.78825592756,
+      "cv_rmse_std": 8917.483933327652,
+      "cv_mae_mean": 77450.68981768156,
+      "cv_r2_mean": 0.8793347007823769,
+      "test_mae": 78844.58583816639,
+      "test_rmse": 181800.52110578778,
+      "test_r2": 0.8216068448691162,
+      "test_mape_pct": 14.941019991646023,
+      "test_median_ape_pct": 10.509034367630596,
+      "best_params": {
+        "n_estimators": 100,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "max_depth": 14
+      }
+    },
+    {
+      "model": "Linear Regression",
+      "cv_rmse_mean": 142463.49069668478,
+      "cv_rmse_std": 5677.648230363803,
+      "cv_mae_mean": 75036.10309079009,
+      "cv_r2_mean": 0.8699800151147599,
+      "test_mae": 79163.3583965206,
+      "test_rmse": 160793.9719622819,
+      "test_r2": 0.8604507631127916,
+      "test_mape_pct": 15.007994078283293,
+      "test_median_ape_pct": 10.40333021007592,
+      "best_params": {}
+    },
+    {
+      "model": "Decision Tree",
+      "cv_rmse_mean": 158316.82684146115,
+      "cv_rmse_std": 11371.945111754623,
+      "cv_mae_mean": 89003.19282812161,
+      "cv_r2_mean": 0.8404706290969205,
+      "test_mae": 89107.81614248108,
+      "test_rmse": 204696.53401968026,
+      "test_r2": 0.7738435817224764,
+      "test_mape_pct": 16.657225936484483,
+      "test_median_ape_pct": 11.208841330292795,
+      "best_params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 10,
+        "max_depth": null
+      }
+    }
+  ],
+  "best_model": "Random Forest",
+  "skipped_models": {
+    "XGBoost": "xgboost is not installed in this environment (pip install xgboost)"
+  }
+}

@@ -1,0 +1,34 @@
+table feature_importance
+	lineageTag: d7543591-9056-578c-b07a-f1f9b6c2e0cf
+
+	column feature
+		dataType: string
+		summarizeBy: none
+		sourceColumn: feature
+		lineageTag: a790132d-c55c-5097-953c-1d86c4c5559e
+
+	column importance
+		dataType: double
+		sourceColumn: importance
+		lineageTag: 0daee99e-840a-5687-b944-bdd39a858dce
+
+	column importance_std
+		dataType: double
+		sourceColumn: importance_std
+		lineageTag: bfe88a7a-e834-51e6-9029-f852a4836e8d
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+		lineageTag: 4574c051-ab26-59a4-be37-4899b0396022
+
+	partition feature_importance = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="feature_importance", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"feature", type text}, {"importance", type number}, {"importance_std", type number}, {"method", type text}})
+				in
+					Typed

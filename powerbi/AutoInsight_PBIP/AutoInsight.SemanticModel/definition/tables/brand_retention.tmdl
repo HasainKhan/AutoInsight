@@ -1,0 +1,35 @@
+table brand_retention
+	lineageTag: ff8b07d7-d8f3-5170-ae03-82217d78c255
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+		lineageTag: b64c9b7b-35d3-5ee0-bb1f-97ccb085f82f
+
+	column median_price_3_5yr
+		dataType: int64
+		formatString: 0
+		sourceColumn: median_price_3_5yr
+		lineageTag: 47b88633-2e2b-517b-bbad-3fd433b8b28e
+
+	column median_price_9_11yr
+		dataType: int64
+		formatString: 0
+		sourceColumn: median_price_9_11yr
+		lineageTag: 49255db0-a979-58d7-a8ed-c44ed6630bd7
+
+	column retention_pct
+		dataType: double
+		sourceColumn: retention_pct
+		lineageTag: 7edc680f-abe1-5d1d-a177-2bbb56e7b05b
+
+	partition brand_retention = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="brand_retention", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"brand", type text}, {"median_price_3_5yr", Int64.Type}, {"median_price_9_11yr", Int64.Type}, {"retention_pct", type number}})
+				in
+					Typed

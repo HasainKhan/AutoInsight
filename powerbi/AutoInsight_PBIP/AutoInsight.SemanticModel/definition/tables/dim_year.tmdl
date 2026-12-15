@@ -1,0 +1,25 @@
+table dim_year
+	lineageTag: 3f80b9a1-e8fc-519c-a7c5-ad1d10cb9144
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+		lineageTag: b1d7d370-79f1-5e45-a731-cf9cd56cccf7
+
+	column decade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: decade
+		lineageTag: 82d7b6d0-1f3c-5f1d-ba9d-ba0d1e549ae6
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="dim_year", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"year", Int64.Type}, {"decade", type text}})
+				in
+					Typed

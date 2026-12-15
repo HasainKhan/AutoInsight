@@ -1,0 +1,25 @@
+table dim_fuel
+	lineageTag: c2fb7ff0-82d6-55ea-b419-87dc8a6366db
+
+	column fuel_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fuel_id
+		lineageTag: 266e2ebc-9b48-5113-8785-67ba9a208eea
+
+	column fuel_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fuel_type
+		lineageTag: b96c56aa-7e80-5593-9bcb-27132a39f98d
+
+	partition dim_fuel = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="dim_fuel", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"fuel_id", Int64.Type}, {"fuel_type", type text}})
+				in
+					Typed

@@ -1,0 +1,93 @@
+table _Measures
+	lineageTag: a966f674-6cb9-533b-abf8-f7137d90d21c
+
+	measure 'Total Listings' = COUNTROWS ( fact_listings )
+		formatString: #,0
+		lineageTag: 533bc7af-5f0f-5b15-bcf4-be196583e8c5
+
+	measure 'Average Listing Price' = AVERAGE ( fact_listings[price_inr] )
+		formatString: #,0
+		lineageTag: 78813e1c-1852-5ea4-a1d7-2ab02d0142e1
+
+	measure 'Median Listing Price' = MEDIAN ( fact_listings[price_inr] )
+		formatString: #,0
+		lineageTag: 694e7c86-ba44-5935-8256-e71c6692ce42
+
+	measure 'Average Listing Price (Lakh)' = DIVIDE ( [Average Listing Price], 100000 )
+		formatString: 0.00
+		lineageTag: f55449b9-537f-5f47-bd86-993ea0139ed8
+
+	measure 'Median Listing Price (Lakh)' = DIVIDE ( [Median Listing Price], 100000 )
+		formatString: 0.00
+		lineageTag: d0aaea96-3a9c-5af8-9661-6b626cd6ffc2
+
+	measure 'Average Vehicle Age' = AVERAGE ( fact_listings[vehicle_age] )
+		formatString: 0.0
+		lineageTag: e821b093-bfd1-5adf-acbc-2c8ef4714197
+
+	measure 'Brands Listed' = DISTINCTCOUNT ( fact_listings[brand] )
+		formatString: 0
+		lineageTag: 7b86fd4c-ea71-578d-9a07-0ba33eb8259b
+
+	measure 'Listing Share %' = DIVIDE ( [Total Listings], CALCULATE ( [Total Listings], ALLSELECTED ( fact_listings ) ) )
+		formatString: 0.0%
+		lineageTag: 4c5bb1ff-9010-522f-8661-89a3e982d4b6
+
+	measure 'Premium Listing Share %' = DIVIDE ( CALCULATE ( [Total Listings], fact_listings[is_premium_brand] = 1 ), [Total Listings] )
+		formatString: 0.0%
+		lineageTag: 985d1306-2b39-5ebb-bbed-48d189e0e0a7
+
+	measure 'Diesel Share %' = DIVIDE ( CALCULATE ( [Total Listings], fact_listings[fuel_type] = "Diesel" ), [Total Listings] )
+		formatString: 0.0%
+		lineageTag: eae52413-fcfd-5814-807b-c9f4d36efdb6
+
+	measure 'Automatic Share %' = DIVIDE ( CALCULATE ( [Total Listings], fact_listings[transmission] = "Automatic" ), [Total Listings] )
+		formatString: 0.0%
+		lineageTag: 5943facb-ccc3-54e8-87c5-d8fc49292e98
+
+	measure 'Brand Rank by Listings' = RANKX ( ALLSELECTED ( dim_brand[brand] ), [Total Listings], , DESC, DENSE )
+		formatString: 0
+		lineageTag: f86da57f-e617-5054-9aaa-878c96ac1062
+
+	measure 'Median Price 3-5 Yrs' = CALCULATE ( [Median Listing Price], fact_listings[vehicle_age] >= 3, fact_listings[vehicle_age] <= 5 )
+		formatString: #,0
+		lineageTag: 13b7b20f-0db3-5edf-b72f-68ebf91e2c43
+
+	measure 'Median Price 9-11 Yrs' = CALCULATE ( [Median Listing Price], fact_listings[vehicle_age] >= 9, fact_listings[vehicle_age] <= 11 )
+		formatString: #,0
+		lineageTag: bf0ea2d7-5f2d-5ad3-8757-52a1079a2f56
+
+	measure 'Price Retention 9-11 vs 3-5 Yrs %' = DIVIDE ( [Median Price 9-11 Yrs], [Median Price 3-5 Yrs] )
+		formatString: 0.0%
+		lineageTag: e22a0934-164f-5f7e-b6cb-5e90ca068ed5
+
+	measure 'Prediction Rows' = COUNTROWS ( predictions_test )
+		formatString: #,0
+		lineageTag: e6d4387b-905a-505c-9380-9b42469f29eb
+
+	measure 'Avg Actual Price' = AVERAGE ( predictions_test[actual_price] )
+		formatString: #,0
+		lineageTag: 0f068637-d7f9-53f1-b372-c8746be495b7
+
+	measure 'Avg Predicted Price' = AVERAGE ( predictions_test[predicted_price] )
+		formatString: #,0
+		lineageTag: 6b12b42b-d982-5c46-a48f-cb1b162ee31e
+
+	measure 'Mean Absolute Error (live)' = AVERAGEX ( predictions_test, ABS ( predictions_test[residual] ) )
+		formatString: #,0
+		lineageTag: 98b9773c-71ef-54ca-9c44-09d23b5c01a8
+
+	measure 'Mean Abs % Error (live)' = AVERAGE ( predictions_test[abs_pct_error] ) / 100
+		formatString: 0.0%
+		lineageTag: 7f86cdc2-dd14-5956-92f8-6adb48a2796c
+
+	column Value
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Value
+		lineageTag: abe6adfa-0623-5d70-a812-e1d608c9c889
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Value = Int64.Type], {{1}})

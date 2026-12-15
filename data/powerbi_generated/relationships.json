@@ -1,0 +1,42 @@
+[
+  {
+    "from_table": "dim_brand",
+    "from_column": "brand_id",
+    "to_table": "fact_listings",
+    "to_column": "brand_id",
+    "cardinality": "one-to-many",
+    "cross_filter": "single"
+  },
+  {
+    "from_table": "dim_fuel",
+    "from_column": "fuel_id",
+    "to_table": "fact_listings",
+    "to_column": "fuel_id",
+    "cardinality": "one-to-many",
+    "cross_filter": "single"
+  },
+  {
+    "from_table": "dim_source",
+    "from_column": "source_id",
+    "to_table": "fact_listings",
+    "to_column": "source_id",
+    "cardinality": "one-to-many",
+    "cross_filter": "single"
+  },
+  {
+    "from_table": "dim_location",
+    "from_column": "location_id",
+    "to_table": "fact_listings",
+    "to_column": "location_id",
+    "cardinality": "one-to-many",
+    "cross_filter": "single"
+  },
+  {
+    "from_table": "dim_year",
+    "from_column": "year",
+    "to_table": "fact_listings",
+    "to_column": "year",
+    "cardinality": "one-to-many",
+    "cross_filter": "single"
+  }
+]

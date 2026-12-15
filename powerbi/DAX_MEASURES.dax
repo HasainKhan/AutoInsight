@@ -1,0 +1,54 @@
+// NOTE: these DAX measures were written but NOT tested in Power BI Desktop (not available in the build environment). Test each one after import and fix names if you rename tables.
+// ============================================================
+// AutoInsight AI - DAX measures
+// Create a table named "_Measures" (Enter data -> empty) and add these measures to it.
+// Table names assume the CSVs in data/powerbi/ were imported with their file names.
+// ============================================================
+
+// ---------- Page 1 / Page 5: overview ----------
+Total Listings = COUNTROWS ( fact_listings )
+Average Listing Price = AVERAGE ( fact_listings[price_inr] )
+Median Listing Price = MEDIAN ( fact_listings[price_inr] )
+Average Listing Price (Lakh) = DIVIDE ( [Average Listing Price], 100000 )
+Median Listing Price (Lakh) = DIVIDE ( [Median Listing Price], 100000 )
+Average Vehicle Age = AVERAGE ( fact_listings[vehicle_age] )
+Average KM Driven = AVERAGE ( fact_listings[km_driven] )
+Brands Listed = DISTINCTCOUNT ( fact_listings[brand] )
+Listing Share % =
+    DIVIDE ( [Total Listings], CALCULATE ( [Total Listings], ALLSELECTED ( fact_listings ) ) )
+Premium Listing Share % =
+    DIVIDE ( CALCULATE ( [Total Listings], fact_listings[is_premium_brand] = 1 ), [Total Listings] )
+Diesel Share % =
+    DIVIDE ( CALCULATE ( [Total Listings], fact_listings[fuel_type] = "Diesel" ), [Total Listings] )
+Automatic Share % =
+    DIVIDE ( CALCULATE ( [Total Listings], fact_listings[transmission] = "Automatic" ), [Total Listings] )
+
+// ---------- Page 2: brand / model ----------
+Brand Rank by Listings =
+    RANKX ( ALLSELECTED ( dim_brand[brand] ), [Total Listings], , DESC, DENSE )
+Price vs Overall Median % =
+    VAR overall = CALCULATE ( [Median Listing Price], ALLSELECTED ( dim_brand ) )
+    RETURN DIVIDE ( [Median Listing Price] - overall, overall )
+
+// ---------- Page 3: depreciation (descriptive, not causal) ----------
+Median Price 3-5 Yrs =
+    CALCULATE ( [Median Listing Price], fact_listings[vehicle_age] >= 3, fact_listings[vehicle_age] <= 5 )
+Median Price 9-11 Yrs =
+    CALCULATE ( [Median Listing Price], fact_listings[vehicle_age] >= 9, fact_listings[vehicle_age] <= 11 )
+Price Retention 9-11 vs 3-5 Yrs % = DIVIDE ( [Median Price 9-11 Yrs], [Median Price 3-5 Yrs] )
+Average Price per KM Band =
+    CALCULATE ( [Average Listing Price], ALLEXCEPT ( fact_listings, fact_listings[km_bucket] ) )
+
+// ---------- Page 4: model performance (tables model_metrics, predictions_test) ----------
+Best Model Name =
+    CALCULATE ( SELECTEDVALUE ( model_metrics[model] ), TOPN ( 1, ALL ( model_metrics ), model_metrics[cv_rmse_mean], ASC ) )
+Selected Model MAE = CALCULATE ( MIN ( model_metrics[test_mae] ), ALLSELECTED ( model_metrics ) )
+Test MAE (selected) = SELECTEDVALUE ( model_metrics[test_mae] )
+Test RMSE (selected) = SELECTEDVALUE ( model_metrics[test_rmse] )
+Test R2 (selected) = SELECTEDVALUE ( model_metrics[test_r2] )
+Test MAPE % (selected) = SELECTEDVALUE ( model_metrics[test_mape_pct] ) / 100
+Prediction Rows = COUNTROWS ( predictions_test )
+Avg Actual Price = AVERAGE ( predictions_test[actual_price] )
+Avg Predicted Price = AVERAGE ( predictions_test[predicted_price] )
+Mean Absolute Error (live) = AVERAGEX ( predictions_test, ABS ( predictions_test[residual] ) )
+Mean Abs % Error (live) = AVERAGE ( predictions_test[abs_pct_error] ) / 100

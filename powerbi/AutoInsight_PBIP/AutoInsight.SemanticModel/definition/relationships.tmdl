@@ -1,0 +1,23 @@
+relationship 0832234a-4956-5620-9382-b7c8f42b09ee
+	fromColumn: fact_listings.brand_id
+	toColumn: dim_brand.brand_id
+
+relationship ea617727-b0c8-5ef2-9787-d1d8442dcdaa
+	fromColumn: fact_listings.fuel_id
+	toColumn: dim_fuel.fuel_id
+
+relationship 3103ec9d-c8e5-56ab-a25b-60d77f88118d
+	fromColumn: fact_listings.source_id
+	toColumn: dim_source.source_id
+
+relationship 1c68717e-73bc-55a5-9942-f3430ddee2bd
+	fromColumn: fact_listings.location_id
+	toColumn: dim_location.location_id
+
+relationship a9e3c196-11ff-53f2-b988-ffba2eab3450
+	fromColumn: fact_listings.year
+	toColumn: dim_year.year
+
+relationship 6107a255-7ca0-569d-9beb-48606d61cb39
+	fromColumn: predictions_test.brand
+	toColumn: dim_brand.brand

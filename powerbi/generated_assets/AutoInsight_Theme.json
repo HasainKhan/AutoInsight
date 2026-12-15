@@ -1,0 +1,45 @@
+{
+  "name": "AutoInsight AI",
+  "dataColors": [
+    "#2563EB",
+    "#0F766E",
+    "#F59E0B",
+    "#7C3AED",
+    "#DB2777",
+    "#0891B2",
+    "#65A30D",
+    "#EA580C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172033",
+  "tableAccent": "#2563EB",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Aptos Display",
+            "fontSize": 13,
+            "color": {
+              "solid": {
+                "color": "#172033"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

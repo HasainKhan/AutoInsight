@@ -1,0 +1,25 @@
+table dim_source
+	lineageTag: f3d6440f-ee80-5b94-a052-8f69a90d8e81
+
+	column source_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: source_id
+		lineageTag: e5d5c2cb-8d63-5b1c-9c3f-cf6cc0f7db2c
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+		lineageTag: 287d620c-5c5a-5769-931c-881db129d8ba
+
+	partition dim_source = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="dim_source", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"source_id", Int64.Type}, {"source", type text}})
+				in
+					Typed

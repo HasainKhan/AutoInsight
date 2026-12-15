@@ -1,0 +1,32 @@
+table dim_brand
+	lineageTag: 8f366728-b8f2-549e-abda-94880a089582
+
+	column brand_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: brand_id
+		lineageTag: b2ee03fb-3c0c-5400-9159-0f30fa42497c
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+		lineageTag: 0f782724-cd5b-5674-bd87-25d905556978
+
+	column is_premium_brand
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_premium_brand
+		lineageTag: 633de32b-97b0-5474-bebb-ae79d3f4a179
+
+	partition dim_brand = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="dim_brand", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"brand_id", Int64.Type}, {"brand", type text}, {"is_premium_brand", Int64.Type}})
+				in
+					Typed

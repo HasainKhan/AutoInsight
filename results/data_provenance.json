@@ -1,0 +1,107 @@
+{
+  "datasets": {
+    "cardekho": [
+      {
+        "source": "cardekho",
+        "rows": 8128,
+        "original_columns": [
+          "name",
+          "year",
+          "selling_price",
+          "km_driven",
+          "fuel",
+          "seller_type",
+          "transmission",
+          "owner",
+          "mileage",
+          "engine",
+          "max_power",
+          "torque",
+          "seats"
+        ],
+        "column_mapping": {
+          "name_raw": "name",
+          "year": "year",
+          "price": "selling_price",
+          "km_driven": "km_driven",
+          "fuel_type": "fuel",
+          "transmission": "transmission",
+          "owner": "owner",
+          "seller_type": "seller_type",
+          "mileage_kmpl": "mileage",
+          "engine_cc": "engine",
+          "max_power_bhp": "max_power",
+          "seats": "seats"
+        },
+        "price_unit_applied": "inr (auto-detected)",
+        "canonical_columns_all_missing": [
+          "body_type",
+          "location",
+          "color",
+          "drivetrain",
+          "fuel_tank_l",
+          "listing_date"
+        ],
+        "file": "Car details v3.csv",
+        "sha256": "1b2a30b2f36fd246366773fe5375399692f1a113890ad2a6d464b8c8deaadadb",
+        "raw_shape": [
+          8128,
+          13
+        ]
+      }
+    ],
+    "cars24": [
+      {
+        "source": "cars24",
+        "rows": 8015,
+        "original_columns": [
+          "Unnamed: 0",
+          "Car Name",
+          "Year",
+          "Distance",
+          "Owner",
+          "Fuel",
+          "Location",
+          "Drive",
+          "Type",
+          "Price"
+        ],
+        "column_mapping": {
+          "name_raw": "car_name",
+          "year": "year",
+          "price": "price",
+          "km_driven": "distance",
+          "fuel_type": "fuel",
+          "transmission": "drive",
+          "body_type": "type",
+          "owner": "owner",
+          "location": "location"
+        },
+        "price_unit_applied": "inr (auto-detected)",
+        "canonical_columns_all_missing": [
+          "seller_type",
+          "mileage_kmpl",
+          "engine_cc",
+          "max_power_bhp",
+          "seats",
+          "color",
+          "drivetrain",
+          "fuel_tank_l",
+          "listing_date"
+        ],
+        "file": "cars_24_combined.csv",
+        "sha256": "b7b632789b5f966a0424d2c08ca07d6ebee1b2f289e77a39c64f3cc9a391f268",
+        "raw_shape": [
+          8015,
+          10
+        ]
+      }
+    ]
+  },
+  "unavailable": [],
+  "sources_integrated": [
+    "cardekho",
+    "cars24"
+  ],
+  "both_sources_integrated": true
+}

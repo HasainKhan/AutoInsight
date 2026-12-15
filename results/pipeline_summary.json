@@ -1,0 +1,240 @@
+{
+  "provenance": {
+    "datasets": {
+      "cardekho": [
+        {
+          "source": "cardekho",
+          "rows": 8128,
+          "original_columns": [
+            "name",
+            "year",
+            "selling_price",
+            "km_driven",
+            "fuel",
+            "seller_type",
+            "transmission",
+            "owner",
+            "mileage",
+            "engine",
+            "max_power",
+            "torque",
+            "seats"
+          ],
+          "column_mapping": {
+            "name_raw": "name",
+            "year": "year",
+            "price": "selling_price",
+            "km_driven": "km_driven",
+            "fuel_type": "fuel",
+            "transmission": "transmission",
+            "owner": "owner",
+            "seller_type": "seller_type",
+            "mileage_kmpl": "mileage",
+            "engine_cc": "engine",
+            "max_power_bhp": "max_power",
+            "seats": "seats"
+          },
+          "price_unit_applied": "inr (auto-detected)",
+          "canonical_columns_all_missing": [
+            "body_type",
+            "location",
+            "color",
+            "drivetrain",
+            "fuel_tank_l",
+            "listing_date"
+          ],
+          "file": "Car details v3.csv",
+          "sha256": "1b2a30b2f36fd246366773fe5375399692f1a113890ad2a6d464b8c8deaadadb",
+          "raw_shape": [
+            8128,
+            13
+          ]
+        }
+      ],
+      "cars24": [
+        {
+          "source": "cars24",
+          "rows": 8015,
+          "original_columns": [
+            "Unnamed: 0",
+            "Car Name",
+            "Year",
+            "Distance",
+            "Owner",
+            "Fuel",
+            "Location",
+            "Drive",
+            "Type",
+            "Price"
+          ],
+          "column_mapping": {
+            "name_raw": "car_name",
+            "year": "year",
+            "price": "price",
+            "km_driven": "distance",
+            "fuel_type": "fuel",
+            "transmission": "drive",
+            "body_type": "type",
+            "owner": "owner",
+            "location": "location"
+          },
+          "price_unit_applied": "inr (auto-detected)",
+          "canonical_columns_all_missing": [
+            "seller_type",
+            "mileage_kmpl",
+            "engine_cc",
+            "max_power_bhp",
+            "seats",
+            "color",
+            "drivetrain",
+            "fuel_tank_l",
+            "listing_date"
+          ],
+          "file": "cars_24_combined.csv",
+          "sha256": "b7b632789b5f966a0424d2c08ca07d6ebee1b2f289e77a39c64f3cc9a391f268",
+          "raw_shape": [
+            8015,
+            10
+          ]
+        }
+      ]
+    },
+    "unavailable": [],
+    "sources_integrated": [
+      "cardekho",
+      "cars24"
+    ],
+    "both_sources_integrated": true
+  },
+  "cleaning": {
+    "rows_in": 16143,
+    "missing_before": {
+      "color": 16143,
+      "listing_date": 16143,
+      "fuel_tank_l": 16143,
+      "drivetrain": 16143,
+      "location": 8341,
+      "seats": 8236,
+      "mileage_kmpl": 8236,
+      "engine_cc": 8236,
+      "max_power_bhp": 8231,
+      "body_type": 8128,
+      "seller_type": 8015,
+      "name_raw": 1,
+      "model": 1,
+      "brand": 1,
+      "year": 1,
+      "source": 0,
+      "owner": 0,
+      "price_inr": 0,
+      "km_driven": 0,
+      "fuel_type": 0,
+      "transmission": 0
+    },
+    "dropped_missing_essential": 1,
+    "dropped_invalid_year": 5,
+    "dropped_invalid_price": 0,
+    "dropped_invalid_km": 2,
+    "duplicates_removed": 1202,
+    "price_outliers_flagged": 495,
+    "km_outliers_flagged": 365,
+    "rows_out": 14933,
+    "missing_after": {
+      "color": 14933,
+      "listing_date": 14933,
+      "fuel_tank_l": 14933,
+      "drivetrain": 14933,
+      "seats": 8219,
+      "engine_cc": 8219,
+      "mileage_kmpl": 8219,
+      "max_power_bhp": 8217,
+      "seller_type": 8014,
+      "location": 7132,
+      "body_type": 6919,
+      "source": 0,
+      "name_raw": 0,
+      "year": 0,
+      "model": 0,
+      "brand": 0,
+      "owner": 0,
+      "price_inr": 0,
+      "km_driven": 0,
+      "fuel_type": 0,
+      "transmission": 0
+    },
+    "note": "Remaining missing values are NOT filled here; they are imputed inside the model pipeline using statistics from the training split only."
+  },
+  "eda_figures": [
+    "/home/claude/AutoInsight-AI/results/figures/eda_price_distribution.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_km_distribution.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_brand_listings_and_prices.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_fuel_transmission.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_depreciation_age.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_km_vs_price.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_price_boxplot_by_age.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_correlation.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_missing_values.png",
+    "/home/claude/AutoInsight-AI/results/figures/eda_source_comparison.png"
+  ],
+  "best_model": "Random Forest",
+  "comparison": [
+    {
+      "model": "Random Forest",
+      "cv_rmse_mean": 137659.78825592756,
+      "cv_rmse_std": 8917.483933327652,
+      "cv_mae_mean": 77450.68981768156,
+      "cv_r2_mean": 0.8793347007823769,
+      "test_mae": 78844.58583816639,
+      "test_rmse": 181800.52110578778,
+      "test_r2": 0.8216068448691162,
+      "test_mape_pct": 14.941019991646023,
+      "test_median_ape_pct": 10.509034367630596
+    },
+    {
+      "model": "Linear Regression",
+      "cv_rmse_mean": 142463.49069668478,
+      "cv_rmse_std": 5677.648230363803,
+      "cv_mae_mean": 75036.10309079009,
+      "cv_r2_mean": 0.8699800151147599,
+      "test_mae": 79163.3583965206,
+      "test_rmse": 160793.9719622819,
+      "test_r2": 0.8604507631127916,
+      "test_mape_pct": 15.007994078283293,
+      "test_median_ape_pct": 10.40333021007592
+    },
+    {
+      "model": "Decision Tree",
+      "cv_rmse_mean": 158316.82684146115,
+      "cv_rmse_std": 11371.945111754623,
+      "cv_mae_mean": 89003.19282812161,
+      "cv_r2_mean": 0.8404706290969205,
+      "test_mae": 89107.81614248108,
+      "test_rmse": 204696.53401968026,
+      "test_r2": 0.7738435817224764,
+      "test_mape_pct": 16.657225936484483,
+      "test_median_ape_pct": 11.208841330292795
+    }
+  ],
+  "explainability": {
+    "permutation_importance": true,
+    "shap": false,
+    "shap_note": "shap not installed; only permutation importance produced"
+  },
+  "powerbi": {
+    "output_dir": "/home/claude/AutoInsight-AI/data/powerbi",
+    "tables": {
+      "fact_listings": 14933,
+      "dim_brand": 32,
+      "dim_fuel": 4,
+      "dim_source": 2,
+      "dim_year": 29,
+      "dim_location": 17,
+      "depreciation_by_age": 27,
+      "brand_retention": 12,
+      "price_segments": 5,
+      "model_metrics": 3,
+      "predictions_test": 2987,
+      "feature_importance": 17
+    }
+  }
+}

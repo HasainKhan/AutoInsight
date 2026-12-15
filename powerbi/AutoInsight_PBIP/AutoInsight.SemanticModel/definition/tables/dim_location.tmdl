@@ -1,0 +1,25 @@
+table dim_location
+	lineageTag: d9c0a670-34ca-5154-ad6f-f617337ae3e0
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: location_id
+		lineageTag: 08433bb2-8cea-5802-8aea-9990dbe7ab27
+
+	column location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: location
+		lineageTag: b11bf6c9-b23d-53ce-87f4-3a976cb0adc5
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="dim_location", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"location_id", Int64.Type}, {"location", type text}})
+				in
+					Typed

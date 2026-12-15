@@ -1,0 +1,63 @@
+table predictions_test
+	lineageTag: f62de346-fba8-5a5e-a525-16e5955c5445
+
+	column listing_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: listing_id
+		lineageTag: 5f19157d-7a52-58ff-ba6a-0ffb3fcef090
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+		lineageTag: de76c1f5-18f2-53ee-b732-f8dba54bb364
+
+	column fuel_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fuel_type
+		lineageTag: dc408618-4b1b-5835-82f7-7abefc45181a
+
+	column vehicle_age
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: vehicle_age
+		lineageTag: 9e9279de-9996-56dd-ae8c-0fde185aab80
+
+	column actual_price
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: actual_price
+		lineageTag: 3991a784-a2a3-56b1-94bd-904e9aafd4e1
+
+	column predicted_price
+		dataType: double
+		summarizeBy: none
+		sourceColumn: predicted_price
+		lineageTag: 922cc1c3-ed9e-5171-abb6-be8d3e177b6c
+
+	column residual
+		dataType: double
+		summarizeBy: none
+		sourceColumn: residual
+		lineageTag: 930cea4b-534e-59e8-bab7-4c1e66693302
+
+	column abs_pct_error
+		dataType: double
+		summarizeBy: none
+		sourceColumn: abs_pct_error
+		lineageTag: ef008da0-8b34-5528-82dc-789afb122f84
+
+	partition predictions_test = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="predictions_test", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"listing_id", Int64.Type}, {"brand", type text}, {"fuel_type", type text}, {"vehicle_age", Int64.Type}, {"actual_price", Int64.Type}, {"predicted_price", type number}, {"residual", type number}, {"abs_pct_error", type number}})
+				in
+					Typed

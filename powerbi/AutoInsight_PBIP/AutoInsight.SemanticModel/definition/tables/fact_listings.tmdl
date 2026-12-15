@@ -1,0 +1,211 @@
+table fact_listings
+	lineageTag: fd771d62-e137-5278-94bd-86eceaaf15ef
+
+	column listing_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: listing_id
+		lineageTag: 321f0e03-0939-566e-bee9-3ef8ef9981f4
+
+	column brand_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: brand_id
+		lineageTag: fedba60f-44d9-5bfe-861e-2d7304d1de41
+
+	column fuel_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: fuel_id
+		lineageTag: 45a5ccee-4a28-5c4e-85e6-6a488f68aaee
+
+	column source_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: source_id
+		lineageTag: 59ca1378-1388-5f6b-b1f1-ae7cde586265
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: location_id
+		lineageTag: 74acf027-80ec-57dd-80e8-09c4e9b91869
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+		lineageTag: f0ae38cc-a396-516a-bd39-5019bddf3acb
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+		lineageTag: 539c7de0-a926-56cd-89f4-17e3a8a176b7
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+		lineageTag: 3bdfcab0-d6c7-5501-b3e1-8d52c88c8014
+
+	column fuel_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fuel_type
+		lineageTag: f6a6fb53-df1f-5387-8e32-9641c0d9e4a8
+
+	column transmission
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transmission
+		lineageTag: 91126f8e-7024-5cce-a17e-7ef7bb8a0aa0
+
+	column body_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: body_type
+		lineageTag: 1692eb61-2042-58df-bffb-30fc65bc0c02
+
+	column owner
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: owner
+		lineageTag: aee2a10d-84f3-5b3e-a027-c6dac49e7eac
+
+	column seller_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_type
+		lineageTag: 92be969e-f0fe-585c-b39e-758c325600db
+
+	column location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: location
+		lineageTag: fd35748a-9506-51ec-820b-4d5240d2c5ec
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+		lineageTag: aeb3d352-72d6-5542-ac7e-67dd18e0dff5
+
+	column price_inr
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: price_inr
+		lineageTag: b1eeee2b-b88a-5974-9184-f4caf55609fa
+
+	column km_driven
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: km_driven
+		lineageTag: 3aaf4a6a-c1b3-5b06-8a7b-39e15b9ead3a
+
+	column vehicle_age
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: vehicle_age
+		lineageTag: 81af0f54-0265-5d80-89dc-732d79496ef4
+
+	column km_per_year
+		dataType: double
+		summarizeBy: none
+		sourceColumn: km_per_year
+		lineageTag: f55b419e-7d87-5b95-96da-ed11b67cb38e
+
+	column mileage_kmpl
+		dataType: double
+		summarizeBy: none
+		sourceColumn: mileage_kmpl
+		lineageTag: 4fc45305-3d68-5805-8dc1-a4eff36d7588
+
+	column engine_cc
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: engine_cc
+		lineageTag: 5f85deab-7cf8-5c77-b833-2d12d4b7345a
+
+	column max_power_bhp
+		dataType: double
+		summarizeBy: none
+		sourceColumn: max_power_bhp
+		lineageTag: ff1abc29-54b6-563d-b9d2-a5aeea747c65
+
+	column seats
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: seats
+		lineageTag: d39fe09f-0695-5931-9121-abb64c3bc035
+
+	column price_segment
+		dataType: string
+		summarizeBy: none
+		sortByColumn: price_segment_order
+		sourceColumn: price_segment
+		lineageTag: cbc5986e-6498-534f-bff2-8981c224794c
+
+	column age_bucket
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_bucket
+		lineageTag: 90f2c1f8-972a-5beb-9062-2a5275e2b231
+
+	column km_bucket
+		dataType: string
+		summarizeBy: none
+		sourceColumn: km_bucket
+		lineageTag: 796891b7-12da-5ad0-9306-b81786b26456
+
+	column is_price_outlier
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_price_outlier
+		lineageTag: 857a83c4-4912-5ae9-b133-08947ae817a4
+
+	column is_km_outlier
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_km_outlier
+		lineageTag: e1d7797a-f242-5576-bb9a-f27dad39806a
+
+	column is_premium_brand
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_premium_brand
+		lineageTag: abc28dfb-c353-5bd2-a981-74578a805901
+
+	column price_segment_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: price_segment_order
+		lineageTag: f625eab9-cf87-5221-be10-7991554bf369
+
+	partition fact_listings = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="fact_listings", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"listing_id", Int64.Type}, {"brand_id", Int64.Type}, {"fuel_id", Int64.Type}, {"source_id", Int64.Type}, {"location_id", Int64.Type}, {"year", Int64.Type}, {"brand", type text}, {"model", type text}, {"fuel_type", type text}, {"transmission", type text}, {"body_type", type text}, {"owner", Int64.Type}, {"seller_type", type text}, {"location", type text}, {"source", type text}, {"price_inr", Int64.Type}, {"km_driven", Int64.Type}, {"vehicle_age", Int64.Type}, {"km_per_year", type number}, {"mileage_kmpl", type number}, {"engine_cc", Int64.Type}, {"max_power_bhp", type number}, {"seats", Int64.Type}, {"price_segment", type text}, {"age_bucket", type text}, {"km_bucket", type text}, {"is_price_outlier", Int64.Type}, {"is_km_outlier", Int64.Type}, {"is_premium_brand", Int64.Type}}),
+					Ordered = Table.AddColumn(Typed, "price_segment_order", each List.PositionOf({"Budget (<3L)", "Economy (3-6L)", "Mid (6-10L)", "Upper-mid (10-20L)", "Premium (>20L)"}, [price_segment]) + 1, Int64.Type)
+				in
+					Ordered

@@ -1,0 +1,36 @@
+table depreciation_by_age
+	lineageTag: 7e52392a-5003-5c3c-8e75-4561acc90f46
+
+	column vehicle_age
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: vehicle_age
+		lineageTag: a373aed7-10d4-562a-9731-3690b5d0482a
+
+	column listings
+		dataType: int64
+		formatString: 0
+		sourceColumn: listings
+		lineageTag: 1bffebc9-a6d1-549c-86da-335f519beff5
+
+	column median_price
+		dataType: int64
+		formatString: 0
+		sourceColumn: median_price
+		lineageTag: 4119d480-4309-540f-8bf4-5636bfca0594
+
+	column avg_price
+		dataType: double
+		sourceColumn: avg_price
+		lineageTag: fb69360f-741c-5f2c-90ee-0beb0264a559
+
+	partition depreciation_by_age = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="depreciation_by_age", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"vehicle_age", Int64.Type}, {"listings", Int64.Type}, {"median_price", Int64.Type}, {"avg_price", type number}})
+				in
+					Typed

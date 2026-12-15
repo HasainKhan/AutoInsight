@@ -1,0 +1,39 @@
+table price_segments
+	lineageTag: 9785be9d-6070-577a-8533-2890bf3388a8
+
+	column price_segment
+		dataType: string
+		summarizeBy: none
+		sortByColumn: price_segment_order
+		sourceColumn: price_segment
+		lineageTag: 3f768102-abf0-5d46-b33a-5fc04c7619d7
+
+	column listings
+		dataType: int64
+		formatString: 0
+		sourceColumn: listings
+		lineageTag: 057c2bbc-182a-5663-900f-4347265ae457
+
+	column share_pct
+		dataType: double
+		sourceColumn: share_pct
+		lineageTag: 9b1d7b68-6004-5f9e-b3c8-bf8b405484fe
+
+	column price_segment_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: price_segment_order
+		lineageTag: f733538f-66c3-5083-8013-9b072235d503
+
+	partition price_segments = m
+		mode: import
+		source =
+				let
+					Source = Excel.Workbook(File.Contents(ExcelFilePath), true, true),
+					Sheet = Source{[Item="price_segments", Kind="Sheet"]}[Data],
+					Typed = Table.TransformColumnTypes(Sheet, {{"price_segment", type text}, {"listings", Int64.Type}, {"share_pct", type number}}),
+					Ordered = Table.AddColumn(Typed, "price_segment_order", each List.PositionOf({"Budget (<3L)", "Economy (3-6L)", "Mid (6-10L)", "Upper-mid (10-20L)", "Premium (>20L)"}, [price_segment]) + 1, Int64.Type)
+				in
+					Ordered
